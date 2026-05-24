@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistência Técnica - Orçamento</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; margin: 0; padding: 20px; color: #333; }
+        .container { max-width: 500px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #0275d8; font-size: 24px; }
+        .banner-pelicula { background: #dff0d8; color: #3c763d; border: 1px solid #d6e9c6; padding: 15px; border-radius: 5px; text-align: center; font-weight: bold; margin-bottom: 20px; font-size: 18px; }
+        label { font-weight: bold; display: block; margin-top: 15px; }
+        input, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 20px; }
+        .btn-whatsapp { background-color: #25D366; color: white; }
+        .btn-whatsapp:hover { background-color: #1ebd59; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Minha Assistência Técnica</h1>
+    
+    <div class="banner-pelicula">
+        🔥 PROMOÇÃO: Película de Vidro por apenas R$ 20,00!
+    </div>
+
+    <form id="formPedido">
+        <label for="nome">Seu Nome:</label>
+        <input type="text" id="nome" placeholder="Digite seu nome" required>
+
+        <label for="aparelho">Modelo do Celular:</label>
+        <input type="text" id="aparelho" placeholder="Ex: iPhone 13, Moto G22" required>
+
+        <label for="servico">O que seu celular precisa?</label>
+        <select id="servico" required>
+            <option value="">-- Selecione uma opção --</option>
+            <option value="Troca/Reparo de Tela">Reparar a Tela</option>
+            <option value="Conserto de Software / Sistema">Arrumar o Software / Sistema</option>
+            <option value="Reparo de Placa / Vídeo">Problema na Placa de Vídeo / Placa Mãe</option>
+            <option value="Aplicação de Película (R$ 20)">Apenas Película (R$ 20,00)</option>
+            <option value="Outros Defeitos (Bateria, Conector, etc)">Outros Defeitos (Bateria, Conector...)</option>
+        </select>
+
+        <label for="detalhes">Mais detalhes sobre o defeito:</label>
+        <input type="text" id="detalhes" placeholder="Ex: Tela piscando, não liga...">
+
+        <button type="button" class="btn-whatsapp" onclick="enviarPedido()">🚀 Enviar Pedido via WhatsApp</button>
+    </form>
+</div>
+
+<script>
+    function enviarPedido() {
+        const nome = document.getElementById('nome').value;
+        const aparelho = document.getElementById('aparelho').value;
+        const servico = document.getElementById('servico').value;
+        const detalhes = document.getElementById('detalhes').value || "Não informado";
+
+        if (!nome || !aparelho || !servico) {
+            alert("Por favor, preencha todos os campos obrigatórios.");
+            return;
+        }
+
+        // SALVA LOCALMENTE PARA O SEU PAINEL DE CONTROLE VER DEPOIS
+        let pedidos = JSON.parse(localStorage.getItem('pedidos_assistencia')) || [];
+        const novoPedido = { nome, aparelho, servico, detalhes, data: new Date().toLocaleDateString('pt-BR') };
+        pedidos.push(novoPedido);
+        localStorage.setItem('pedidos_assistencia', JSON.stringify(pedidos));
+
+        // CONFIGURAÇÃO DO WHATSAPP (Substitua o número abaixo pelo seu)
+        // O formato deve ser: Codigo do pais + DDD + Numero (TUDO JUNTO, SEM ESPAÇOS OU TRACEJADOS)
+        const numeroWhatsapp = "5511930165348"; 
+
+        const mensagem = `Olá! Gostaria de um orçamento:\n\n` +
+                         `*Nome:* ${nome}\n` +
+                         `*Aparelho:* ${aparelho}\n` +
+                         `*Serviço solicitado:* ${servico}\n` +
+                         `*Detalhes:* ${detalhes}`;
+
+        const url = `https://api.whatsapp.com/send?phone=${numeroWhatsapp}&text=${encodeURIComponent(mensagem)}`;
+        
+        // Abre o WhatsApp
+        window.open(url, '_blank');
+    }
+</script>
+
+</body>
+</html>
